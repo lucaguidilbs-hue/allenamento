@@ -111,6 +111,13 @@ input[type=number]{-moz-appearance:textfield}
 .startbig{font-size:22px;padding:16px;letter-spacing:1px;font-family:"Barlow Condensed","Arial Narrow",Inter,sans-serif}
 .locked .sets,.locked .chk{opacity:.4;pointer-events:none}
 .vid{position:relative;aspect-ratio:16/9;background:#000}.vid iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.pre-list{border-top:1px solid var(--line)}
+.pre-list>summary{list-style:none;cursor:pointer;padding:12px 14px;font-weight:600;font-size:14px;color:var(--mut);display:flex;justify-content:space-between;align-items:center}
+.pre-list>summary::-webkit-details-marker{display:none}
+.pre-list[open]>summary .chev{transform:rotate(180deg)}
+.pre-list .chev{transition:transform .2s}
+.grp{font-size:16px}
+a.btn{text-decoration:none}
 /* timer */
 #timer{position:fixed;left:0;right:0;bottom:calc(64px + env(safe-area-inset-bottom));z-index:30;display:none;padding:0 12px 8px}
 #timer.show{display:block}
@@ -485,20 +492,27 @@ const PRE_VID={up:{id:"OjlzUzEKxkc",t:"Parte alta",len:"11 min"},low:{id:"nbm69Y
 const ytSrc=(id,start,auto)=>`https://www.youtube-nocookie.com/embed/${id}?rel=0&playsinline=1&modestbranding=1${start?`&start=${start}`:""}${auto?"&autoplay=1":""}`;
 const ytWatch=(id,start)=>`https://www.youtube.com/watch?v=${id}${start?`&t=${start}s`:""}`;
 const mmss=t=>Math.floor(t/60)+":"+String(t%60).padStart(2,"0");
+function preRows(w,d,g){return d.ex.map((e,i)=>[e,i]).filter(([e])=>{const sl=w.s.find(s=>s.id===e.slot);return sl&&sl.v===g})}
+function preGroupBtn(w,d,g){const rows=preRows(w,d,g),n=rows.filter(([e])=>e.sets[0].done).length,all=n===rows.length;
+  return `<button class="btn block grp ${all?"pri":""}" data-a="tickGroup" data-g="${g}" id="grp-${g}">${all?"✓ Fatto":`Segna tutto come fatto${n?` (${n}/${rows.length})`:""}`}</button>`}
 function preView(w,d){
-  let h="";
+  let h="";st.preOpen=st.preOpen||{};
   for(const g of ["up","low"]){
-    const V=PRE_VID[g],rows=d.ex.map((e,i)=>[e,i]).filter(([e])=>{const sl=w.s.find(s=>s.id===e.slot);return sl&&sl.v===g});
+    const V=PRE_VID[g],rows=preRows(w,d,g);
     h+=`<div class="card" style="padding:0;overflow:hidden"><div class="row between" style="padding:12px 14px 10px"><b style="font-size:17px">${V.t}</b><span class="small muted">${V.len} · ${rows.length} esercizi</span></div>`;
     h+=EMBED?`<div class="vid"><iframe id="yt-${g}" src="${ytSrc(V.id)}" title="Riscaldamento ${V.t}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe></div>`
-            :`<div style="padding:0 14px 12px"><a class="btn pri block" href="${ytWatch(V.id)}" target="_blank" rel="noopener">▶ Guarda il video su YouTube</a></div>`;
-    h+=`<div class="${d.start?"":"locked"}">`+rows.map(([e,i])=>{const ex=EX[e.x],sl=w.s.find(s=>s.id===e.slot),on=e.sets[0].done;
+            :`<div style="padding:0 14px 4px"><a class="btn pri block" href="${ytWatch(V.id)}" target="_blank" rel="noopener">▶ Guarda il video su YouTube</a></div>`;
+    h+=`<div class="${d.start?"":"locked"}" style="padding:12px 14px 4px"><span id="grpw-${g}">${preGroupBtn(w,d,g)}</span></div>`;
+    h+=`<details class="pre-list" data-pg="${g}" ${st.preOpen[g]?"open":""}><summary>Esercizi del video (${rows.length}) <span class="chev">▾</span></summary><div class="${d.start?"":"locked"}">`+rows.map(([e,i])=>{const ex=EX[e.x],sl=w.s.find(s=>s.id===e.slot),on=e.sets[0].done;
       const go=EMBED?`<button class="btn sm" data-a="ytgo" data-g="${g}" data-t="${sl.ts}">▶ ${mmss(sl.ts)}</button>`:`<a class="btn sm" href="${ytWatch(V.id,sl.ts)}" target="_blank" rel="noopener">▶ ${mmss(sl.ts)}</a>`;
-      return `<div class="mobrow"><button class="chk ${on?"on":""}" data-a="tick" data-i="${i}" data-j="0">✓</button><div class="grow"><b>${esc(ex.n)}</b> <span class="chip">${esc(sl.r)}</span><div class="small muted" style="margin-top:4px">${esc(ex.c[0])}</div></div>${go}</div>`}).join("")+`</div></div>`;
+      return `<div class="mobrow"><button class="chk ${on?"on":""}" data-a="tick" data-i="${i}" data-j="0">✓</button><div class="grow"><b>${esc(ex.n)}</b> <span class="chip">${esc(sl.r)}</span><div class="small muted" style="margin-top:4px">${esc(ex.c[0])}</div></div>${go}</div>`}).join("")+`</div></details></div>`;
   }
-  h+=`<p class="tiny muted">${EMBED?"Tocca il tempo accanto a un esercizio per far partire il video da quel punto.":"Tocca il tempo accanto a un esercizio per aprire il video su YouTube da quel punto."} Muoviti lento e senza dolore.</p>`;
+  h+=`<p class="tiny muted">Apri "Esercizi del video" per vederli uno per uno${EMBED?" e far partire il video da un esercizio preciso":""}. Muoviti lento e senza dolore.</p>`;
   return h;
 }
+function preRefresh(){const d=st.draft,w=WID.pre;if(!d||d.wid!=="pre")return;
+  document.querySelectorAll('.pre-list [data-a="tick"]').forEach(b=>b.classList.toggle("on",!!d.ex[+b.dataset.i].sets[0].done));
+  for(const g of ["up","low"]){const el=document.getElementById("grpw-"+g);if(el)el.innerHTML=preGroupBtn(w,d,g)}}
 /* =========================================================
    RENDER
    ========================================================= */
@@ -682,7 +696,7 @@ const A={
   startForce(b){st.draft=null;startWorkout(b.dataset.v,true)},
   resume(){resume()},
   close(){closeModal()},
-  tick(b){if(!st.draft.start){toast("Premi ▶ START per iniziare l'allenamento");return}const e=st.draft.ex[+b.dataset.i],s=e.sets[+b.dataset.j];s.done=!s.done;saveLocal();
+  tick(b){if(!st.draft.start){toast("Premi ▶ START per iniziare l'allenamento");return}const e=st.draft.ex[+b.dataset.i],s=e.sets[+b.dataset.j];s.done=!s.done;saveLocal();if(st.draft.wid==="pre"){preRefresh();return}
     const w=WID[st.draft.wid],slot=w.s.find(x=>x.id===e.slot);
     if(s.done&&!s.r&&w.type!=="mob"){const t=slotTop(slot);const m=String(slot.r).match(/^(\d+)/);if(EX[e.x].u==="sec"||m)s.r=String(t||(m?m[1]:""))}
     const y=window.scrollY;render();window.scrollTo(0,y);
@@ -713,6 +727,7 @@ const A={
   runStop(){const d=st.draft;d.stop=Date.now();d.min=String(Math.max(1,Math.round((d.stop-d.start)/60000)));saveLocal();try{wakeLock&&wakeLock.release()}catch(e){}render();updPace()},
   exportOpen(){modal(`<h2>Resoconto per Claude</h2><p class="small muted">Scegli il periodo. Il testo viene copiato: poi incollalo nella chat con Claude.</p><button class="opt" data-a="exportGo" data-v="28"><b>Ultime 4 settimane</b><div class="tiny muted">Ideale ogni 2–4 settimane</div></button><button class="opt" data-a="exportGo" data-v="cycle"><b>Ciclo attuale</b><div class="tiny muted">Ideale a fine ciclo, prima di cambiare esercizi</div></button><button class="opt" data-a="exportGo" data-v="all"><b>Tutto</b><div class="tiny muted">Tutta la storia dall'inizio</div></button><button class="btn ghost block" data-a="close">Chiudi</button>`)},
   async exportGo(b){const txt=buildReport(b.dataset.v);try{await navigator.clipboard.writeText(txt);closeModal();toast("Resoconto copiato: incollalo nella chat con Claude")}catch(e){modal(`<h2>Copia il resoconto</h2><p class="small muted">Tieni premuto sul testo, scegli "Seleziona tutto" e poi "Copia".</p><textarea rows="12" readonly>${esc(txt)}</textarea><button class="btn block" data-a="close" style="margin-top:10px">Chiudi</button>`)}},
+  tickGroup(b){const d=st.draft;if(!d.start){toast("Premi ▶ START per iniziare l'allenamento");return}const rows=preRows(WID.pre,d,b.dataset.g),all=rows.every(([e])=>e.sets[0].done);rows.forEach(([e])=>{e.sets[0].done=!all});saveLocal();preRefresh();if(!all)toast("Gruppo segnato come fatto ✓")},
   ytgo(b){const g=b.dataset.g,f=document.getElementById("yt-"+g);if(!f)return;f.src=ytSrc(PRE_VID[g].id,+b.dataset.t,true);f.scrollIntoView({behavior:"smooth",block:"center"})},
   tStop(){stopTimer()},
   tAdd(){tmr.end+=15000;tmr.total+=15;tmr.last=null;if(!tmr.int||tmr.end>Date.now()){clearInterval(tmr.int);tmr.int=setInterval(tick,100);document.getElementById("timer").classList.add("show")}},
@@ -750,6 +765,7 @@ document.addEventListener("change",e=>{
   if(t.dataset.slot){st.settings.choice[t.dataset.slot]=+t.value;saveSettings();const y=window.scrollY;render();window.scrollTo(0,y);toast("Esercizio aggiornato")}
   if(t.dataset.weeks){st.settings.cycle.weeks=+t.value;saveSettings();render()}
 });
+document.addEventListener("toggle",e=>{const t=e.target;if(t&&t.dataset&&t.dataset.pg){st.preOpen=st.preOpen||{};st.preOpen[t.dataset.pg]=t.open}},true);
 document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible"&&st.view==="session")keepAwake()});
 
 loadLocal();cleanDraft();render();initDb();
