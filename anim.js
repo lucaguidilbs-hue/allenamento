@@ -258,6 +258,8 @@ S.squat_bil={s:FL,d:1.4,f:[{P:[53,42],t:180,A:[48,21],L:[58,74],eA:-1},{P:[46,58
 S.trazioni={view:"front",vb:"0 -6 120 80",s:LN(30,4,90,4,3,EQ),d:1.2,hold:.3,f:[{P:[60,48],t:180,A:[76,4],L:[63,80]},{P:[60,31],L:[63,63]}]};
 S.panca_bil={s:BENCH(28,56,52)+FL,d:1.4,f:[{P:[72,53],t:-90,A:[48,31],L:[86,74]},{A:[51,46]}],p:[{k:"bar",j:"A",r:5.5}]};
 S.scarico_muro={vb:"18 28 84 56",s:LN(70,-10,70,75,4,"#3a3f4b")+FL,d:2.4,hold:1.2,f:[{P:[64,70],t:-90,Aa:[93,93],La:[180,180],fA:-90},{P:[64,70],t:-91,Aa:[94,94]}]};
+S.corsa_int={...S.wu_tapis,s:FL,d:.34};
+S.burpee={...S.burpee_ns,d:1,f:[...S.burpee_ns.f,{P:[56,35],t:180,A:[58,12],L:[58,68],fA:90}]};
 /* --- motore --- */
 const live=new Set();
 function svg(id){const sp=S[id];if(!sp)return "";
