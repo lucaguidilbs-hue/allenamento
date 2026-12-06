@@ -297,8 +297,6 @@ function media(x,cls){if(typeof ANIM!=="undefined"&&ANIM.has(x))return `<div cla
 const S=(id,alts,sets,r,rest,lato)=>({id,alts,sets,r,rest,lato:!!lato});
 const WARM={
   palestra:{min:8,items:[["wu_tapis","5 min"],["mob_chin","×10"],["mob_catcow","×10"],["mob_wall","×10"],["wu_braccia","10 avanti + 10 indietro"],["wu_anche","8 per lato"],["squat_corpo","×10 lenti"]],note:"Poi, prima del primo esercizio, fai 1–2 serie leggere di avvicinamento con circa metà del peso."},
-  casa:{min:7,items:[["wu_marcia","2 min"],["wu_jacks","×20"],["mob_chin","×10"],["mob_catcow","×10"],["wu_braccia","10 avanti + 10 indietro"],["wu_anche","8 per lato"],["squat_corpo","×10 lenti"]],note:"Prima del primo esercizio fai 1 serie leggera."},
-  fuori:{min:7,items:[["wu_marcia","3 min"],["wu_jacks","×20"],["mob_chin","×10"],["mob_catcow","×10"],["wu_braccia","10 avanti + 10 indietro"],["wu_anche","8 per lato"],["squat_corpo","×10 lenti"]],note:"In albergo va benissimo: niente salti e niente rumore."}
 };
 const W=[
   {id:"gA",m:"palestra",t:"Gambe 1",d:"Quadricipiti, femorali, polpacci, core",fin:"Camminata in pendenza 10–15 min (pendenza 8–12%, passo svelto)",s:[
@@ -333,40 +331,7 @@ const W=[
     S("gD5",["revfly_mac","facepull","revfly_db"],3,"15",60),
     S("gD6",["curl_cavo","curl_martello","curl_db"],2,"12",60),
     S("gD7",["french_cavo","pushdown","triceps_mac"],2,"12",60),
-    S("gD8",["plank","plank_lat","deadbug"],3,"30–45",45)]},
-  {id:"cA",m:"casa",t:"Casa A · Gambe e spinta",d:"Solo manubri (gli elastici, se li usi, vanno sotto i piedi). Pesi leggeri, quindi ritmo lento e ripetizioni alte",fin:"",s:[
-    S("cA1",["goblet","squat_tempo_db"],4,"12–15",90),
-    S("cA2",["rdl_db","rdl_1g","rdl_el"],3,"12–15",90),
-    S("cA3",["bulgaro_db","affondi_db","stepup_db"],3,"10–12",75,1),
-    S("cA4",["pushup","pushup_rialz","floor_press"],4,"max-2",90),
-    S("cA5",["lento_db","lento_el"],3,"10–15",75),
-    S("cA6",["alzate_db","alzate_el"],3,"15–20",45),
-    S("cA7",["deadbug","mc_lenti"],3,"10",45,1)]},
-  {id:"cB",m:"casa",t:"Casa B · Tirata e glutei",d:"Schiena, glutei, braccia, core. Solo manubri: niente da agganciare al muro",fin:"",s:[
-    S("cB1",["rem_1b","rem_db_incl","rem_el"],4,"12–15",75,1),
-    S("cB2",["pullover_db","rem_largo"],3,"12–15",60),
-    S("cB3",["revfly_db","ytw"],3,"15–20",45),
-    S("cB4",["hipthrust_divano","glute_bridge_db","glute_bridge_1g"],4,"12–15",90),
-    S("cB5",["stepup_db","affondi_cam_db"],3,"10",75,1),
-    S("cB6",["french_db","kickback"],3,"12",60),
-    S("cB7",["curl_db","curl_martello","curl_el"],3,"12",60),
-    S("cB8",["deadbug","plank_lat"],3,"10",45,1)]},
-  {id:"fA",m:"fuori",t:"Fuori A · Forza a corpo libero",d:"Stanza d'albergo, zero attrezzi (al massimo lo zaino)",fin:"",s:[
-    S("fA1",["squat_corpo_tempo","squat_1e12"],4,"15–20",60),
-    S("fA2",["pushup","pushup_rialz","pushup_piedi"],4,"max-2",75),
-    S("fA3",["bulgaro_corpo","affondi_corpo"],3,"10–15",60,1),
-    S("fA4",["rem_zaino","rem_tavolo"],3,"15",60,1),
-    S("fA5",["pike","pushup_stretti"],3,"6–10",75),
-    S("fA6",["glute_bridge_1g"],3,"12",45,1),
-    S("fA7",["plank","plank_lat","deadbug"],3,"30–45",45)]},
-  {id:"fB",m:"fuori",t:"Fuori B · Circuito brucia-grassi",d:"Esercizi uno dopo l'altro, 1 min di pausa a fine giro. 3–4 giri (ogni serie = 1 giro)",fin:"",circ:true,s:[
-    S("fB1",["squat_corpo"],4,"20",0),
-    S("fB2",["pushup_rialz","pushup"],4,"12",0),
-    S("fB3",["affondi_corpo"],4,"10",0,1),
-    S("fB4",["ytw"],4,"8",0),
-    S("fB5",["burpee_ns"],4,"10",0),
-    S("fB6",["mc_lenti"],4,"20",0),
-    S("fB7",["wall_sit","plank"],4,"40",60)]}
+    S("gD8",["plank","plank_lat","deadbug"],3,"30–45",45)]}
 ];
 const MOB={id:"mob",type:"mob",t:"Collo e schiena",d:"8–10 minuti. Da fare ogni giorno, anche nei giorni di riposo",s:[
   S("m1",["mob_chin"],1,"10 (3 sec)",0),S("m2",["mob_incl"],1,"30 s",0,1),S("m3",["mob_trap"],1,"30 s",0,1),
@@ -374,11 +339,9 @@ const MOB={id:"mob",type:"mob",t:"Collo e schiena",d:"8–10 minuti. Da fare ogn
   S("m7",["mob_wall"],1,"10",0),S("m8",["mob_hip"],1,"40 s",0,1),S("m9",["mob_ham"],1,"40 s",0,1),S("m10",["mob_child"],1,"45 s",0)]};
 const RUN={id:"run",type:"run",t:"Corsa",d:"5 km a ritmo tranquillo: devi riuscire a parlare"};
 const WID={};W.forEach(w=>WID[w.id]=w);WID.mob=MOB;WID.run=RUN;
-const MODES={palestra:"Palestra",casa:"Casa dei miei",fuori:"Fuori"};
+const MODES={palestra:"Palestra"};
 const WEEK={
-  palestra:"Lun Gambe 1 · Mar Parte alta 1 · Gio Gambe 2 · Ven Parte alta 2. Sab o dom corsa facoltativa. Collo e schiena tutti i giorni.",
-  casa:"Casa A · Corsa · Casa B · riposo · Casa A o B (alterna). Collo e schiena tutti i giorni.",
-  fuori:"Fuori A · Fuori B · Corsa quando puoi. Anche 25 minuti contano: meglio poco che niente."
+  palestra:"Lun Gambe 1 · Mar Parte alta 1 · Gio Gambe 2 · Ven Parte alta 2. Sab o dom corsa facoltativa. Collo e schiena tutti i giorni."
 };
 
 /* =========================================================
@@ -390,7 +353,7 @@ const defSettings=()=>({v:1,cycle:{n:1,start:todayISO(),weeks:8},choice:{},weigh
 let st={settings:defSettings(),logs:{},pending:[],draft:null,mode:"palestra",view:"home",openHist:null,recEx:null};
 let db=null,sync="local";
 function clone(o){return JSON.parse(JSON.stringify(o))}
-function loadLocal(){try{const j=JSON.parse(localStorage.getItem(LS)||"null");if(j){Object.assign(st,{settings:Object.assign(defSettings(),j.settings||{}),logs:j.logs||{},pending:j.pending||[],draft:j.draft||null,mode:j.mode||"palestra"})}}catch(e){}}
+function loadLocal(){st.mode="palestra";try{const j=JSON.parse(localStorage.getItem(LS)||"null");if(j){Object.assign(st,{settings:Object.assign(defSettings(),j.settings||{}),logs:j.logs||{},pending:j.pending||[],draft:j.draft||null,mode:"palestra"})}}catch(e){}}
 function saveLocal(){try{localStorage.setItem(LS,JSON.stringify({settings:st.settings,logs:st.logs,pending:st.pending,draft:st.draft,mode:st.mode}))}catch(e){}}
 let sWriting=false,sAgain=false,sTimer=null;
 function saveSettings(){saveLocal();clearTimeout(sTimer);sTimer=setTimeout(writeSettings,500)}
@@ -506,12 +469,11 @@ function vHome(){
   let h=`<div class="top"><div><div class="kicker">Ciclo ${c.n} · settimana ${Math.min(c.wk,c.weeks)} di ${c.weeks}</div><h1>Allenamento</h1></div>${syncHTML()}</div>`;
   if(st.draft&&st.draft.start){const w=WID[st.draft.wid];h+=`<div class="banner row between"><div><b>In corso:</b> ${esc(w.t)}<div class="tiny muted">${st.draft.start?"Iniziato alle "+new Date(st.draft.start).toLocaleTimeString("it-IT",{hour:"2-digit",minute:"2-digit"}):"Pronto, non ancora partito"}</div></div><button class="btn pri sm" data-a="resume">Riprendi</button></div>`}
   if(c.over)h+=`<div class="banner"><b>Ciclo ${c.n} finito: è ora di cambiare esercizi.</b><p class="small muted">Sono passate ${c.weeks} settimane: il corpo si è abituato. Cambia gli esercizi per dargli uno stimolo nuovo.</p><div class="row wrap"><button class="btn pri sm" data-a="newCycle">Cambia esercizi</button><button class="btn sm" data-a="exportOpen">📋 Resoconto per Claude</button></div><p class="tiny muted" style="margin-top:6px">Prima di cambiare, mandami il resoconto: ti preparo esercizi nuovi su misura.</p></div>`;
-  h+=`<div class="seg">${Object.entries(MODES).map(([k,v])=>`<button class="${k===mode?"on":""}" data-a="mode" data-v="${k}">${v}</button>`).join("")}</div>`;
   h+=`<div class="card hi"><div class="kicker" style="color:var(--acc)">Prossimo allenamento</div><h2 style="font-size:30px;margin-top:4px">${esc(nx.t)}</h2><p class="small muted">${esc(nx.d)}</p><div class="row wrap" style="margin:8px 0 12px"><span class="chip">${nx.s.length} esercizi</span><span class="chip">~${estMin(nx)} min</span>${lastDone(nx.id)?`<span class="chip">ultima: ${ago(lastDone(nx.id))}</span>`:""}</div><button class="btn pri block" data-a="start" data-v="${nx.id}">Inizia</button></div>`;
   h+=`<div class="kicker" style="margin-top:18px">Altre sessioni</div>`;
   h+=others.map(w=>{const ld=lastDone(w.id);const ic=w.type==="run"?"🏃":w.type==="mob"?"🧘":w.id.slice(1);return `<button class="list-item" data-a="start" data-v="${w.id}"><span class="badge">${ic}</span><span class="grow"><b>${esc(w.t)}</b><div class="tiny muted">${esc(w.type==="run"?w.d:w.type==="mob"?w.d:(w.s.length+" esercizi · ~"+estMin(w)+" min"))}${ld?" · "+ago(ld):""}</div></span><span class="chev">›</span></button>`}).join("");
   h+=`<div class="card"><div class="row between"><b>Questa settimana</b><span class="small muted">${nStr} allenament${nStr===1?"o":"i"}${km?" · "+fmt(km)+" km":""}</span></div><div class="wk">${wkHTML}</div><p class="tiny muted" style="margin-top:10px">Obiettivo: 4 allenamenti + corsa quando puoi.</p></div>`;
-  h+=`<div class="card"><b>Settimana tipo · ${MODES[mode]}</b><p class="small muted">${WEEK[mode]}</p>${mode==="casa"?`<p class="small" style="margin-top:8px">Con i manubri scrivi il peso di <b>un</b> manubrio (manico + dischi). Per goblet squat e hip thrust monta tutti i dischi su un solo manubrio.</p>`:""}</div>`;
+  h+=`<div class="card"><b>Settimana tipo</b><p class="small muted">${WEEK[mode]}</p></div>`;
   return h;
 }
 function vSession(){
@@ -592,7 +554,7 @@ function vProgress(){
     if(l.type==="run")body=`<p class="small">${fmt(+l.km||0)} km in ${esc(l.min||"?")} min${l.km&&l.min?" · "+pace(+l.km,+l.min)+" /km":""}</p>`;
     else body=(l.ex||[]).map(e=>{const ex=EX[e.x];if(!ex)return"";const ss=(e.sets||[]);if(!ss.length)return"";return `<div class="small" style="margin:4px 0"><b>${esc(ex.n)}</b><br><span class="muted">${ss.map(s=>ex.u==="kg"?`${fmt(+s.kg||0)}×${s.r||"-"}`:`${s.r||"✓"}${ex.u==="sec"&&s.r?"s":""}`).join(" · ")}</span></div>`}).join("");
     if(l.note)body+=`<p class="small muted">“${esc(l.note)}”</p>`;
-    return `<details class="card hist"><summary class="row between"><span><b>${esc(ttl)}</b><div class="tiny muted">${dd(l.day)}${l.dur?" · "+l.dur+" min":""}${l.mode?" · "+MODES[l.mode]:""}</div></span><span class="chev muted">▾</span></summary><div style="margin-top:8px">${body}<button class="btn sm danger" data-a="delLog" data-v="${l.id}" style="margin-top:8px">Elimina</button></div></details>`}).join("");
+    return `<details class="card hist"><summary class="row between"><span><b>${esc(ttl)}</b><div class="tiny muted">${dd(l.day)}${l.dur?" · "+l.dur+" min":""}${l.mode&&MODES[l.mode]?" · "+MODES[l.mode]:""}</div></span><span class="chev muted">▾</span></summary><div style="margin-top:8px">${body}<button class="btn sm danger" data-a="delLog" data-v="${l.id}" style="margin-top:8px">Elimina</button></div></details>`}).join("");
   return h;
 }
 function elapsedTxt(t0){const sec=Math.max(0,Math.floor((Date.now()-t0)/1000)),h=Math.floor(sec/3600),m=Math.floor(sec%3600/60),ss=sec%60,z=n=>String(n).padStart(2,"0");return (h?h+":"+z(m):m)+":"+z(ss)}
@@ -606,7 +568,6 @@ function vCycle(){
   <p class="tiny muted" style="margin-top:8px">Nell'ultima settimana di ogni ciclo puoi fare una serie in meno per esercizio (scarico): arrivi al ciclo nuovo più fresco.</p></div>`;
   h+=`<p class="small muted">Qui sotto scegli quale variante usare per ogni esercizio. La scelta vale finché non la cambi. Durante l'allenamento puoi anche cambiare un esercizio "solo per oggi", per esempio se la macchina è occupata.</p>`;
   for(const m of Object.keys(MODES)){
-    h+=`<div class="kicker" style="margin-top:18px">${MODES[m]}</div>`;
     h+=W.filter(w=>w.m===m).map(w=>`<div class="card"><b>${esc(w.t)}</b>${w.s.map((s,k)=>`<div class="slot-row"><button class="thwrap" data-a="how" data-v="${slotEx(s)}">${media(slotEx(s),"xs")}</button>${s.alts.length>1?`<select data-slot="${s.id}">${s.alts.map((a,ai)=>`<option value="${ai}" ${(st.settings.choice[s.id]||0)===ai?"selected":""}>${esc(EX[a].n)}</option>`).join("")}</select>`:`<span class="small" style="padding:9px 2px">${esc(EX[s.alts[0]].n)}</span>`}</div>`).join("")}</div>`).join("");
   }
   h+=`<div class="card"><b>Backup dei dati</b><p class="small muted">I dati sono salvati su questo telefono. Ogni tanto copia il backup e tienilo da parte (per esempio in Note): ti serve se cambi telefono o elimini l'app. Per farmi vedere i progressi usa invece il "Resoconto per Claude" nella pagina Progressi.</p><div class="row wrap"><button class="btn sm" data-a="copyData">Copia backup</button><button class="btn sm" data-a="importOpen">Importa backup</button></div></div>`;
@@ -618,7 +579,7 @@ function vGuide(){
   <h3>Come progredire</h3><ul>
   <li><b>Doppia progressione.</b> Ogni esercizio ha un intervallo, per esempio 8–12. Parti con un peso con cui fai 8–9 ripetizioni. Quando fai 12 in tutte le serie, aumenta il peso e ricomincia da 8. L'app ti avvisa con ↑.</li>
   <li><b>Intensità.</b> Finisci ogni serie con 1–2 ripetizioni ancora in canna. Mai fino al cedimento con la schiena curva.</li>
-  <li><b>Con i pesi leggeri (casa, fuori)</b>, invece di aumentare il peso: più ripetizioni, discesa più lenta (3–4 sec), pausa in basso, una serie in più, oppure la variante più difficile.</li></ul>
+  <li><b>Con i pesi leggeri</b>, invece di aumentare il peso: più ripetizioni, discesa più lenta (3–4 sec), pausa in basso, una serie in più, oppure la variante più difficile.</li></ul>
   <h3>Collo e schiena</h3><ul>
   <li>Routine <b>Collo e schiena</b> tutti i giorni, 8–10 minuti. Anche la sera davanti alla TV.</li>
   <li>Niente esercizi dietro la nuca. Niente crunch tirando la testa con le mani: per l'addome usa dead bug, plank e Pallof press.</li>
