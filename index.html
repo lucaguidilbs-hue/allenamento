@@ -469,7 +469,7 @@ function buildReport(kind){
   const L=[];
   L.push("RESOCONTO ALLENAMENTO – Luca");
   L.push(`Periodo: ${kind==="all"?"tutto":"dal "+fd(from>"0000"?from:first)} al ${fd(today)} · Ciclo ${c.n}, iniziato il ${fd(c.start)} (settimana ${Math.min(cycleInfo().wk,c.weeks)} di ${c.weeks})`);
-  const pl=(n,a,b)=>n+" "+(n===1?a:b);L.push(`Totale: ${pl(str.length,"allenamento","allenamenti")} con i pesi${span>=7?` (media ${fmt(str.length/(span/7))} a settimana)`:""}, ${pl(runs.length,"corsa","corse")} (${fmt(km)} km)${mob.length?", "+pl(mob.length,"pre-allenamento","pre-allenamenti"):""}`);
+  const pl=(n,a,b)=>n+" "+(n===1?a:b);L.push(`Totale: ${pl(str.length,"allenamento","allenamenti")} con i pesi${span>=7?` (media ${fmt(str.length/(span/7))} a settimana)`:""}${runs.length?", "+pl(runs.length,"corsa","corse")+" ("+fmt(km)+" km)":""}${mob.length?", "+pl(mob.length,"pre-allenamento","pre-allenamenti"):""}`);
   const ws=[...st.settings.weights].filter(w=>w.d>=from).sort((a,b)=>a.d.localeCompare(b.d));
   if(ws.length)L.push("Peso: "+ws.map(w=>`${fd(w.d)} ${fmt(+w.kg)} kg${w.vita?" (vita "+fmt(+w.vita)+" cm)":""}`).join(" → "));
   const ch=Object.entries(st.settings.choice||{}).filter(([k,v])=>v);
@@ -529,7 +529,7 @@ function vHome(){
   const days=["L","M","M","G","V","S","D"];
   const wkHTML=days.map((d,i)=>{const di=parseISO(mon);di.setDate(di.getDate()+i);const iso=todayISO(di);const ls=wkLogs.filter(l=>l.day===iso&&l.type!=="mob");const cls=ls.some(l=>l.type==="str")?"on":ls.some(l=>l.type==="run")?"run":"";return `<div><b class="${cls} ${iso===todayISO()?"today":""}"></b>${d} <span style="color:var(--tx)">${di.getDate()}</span></div>`}).join("");
   const nStr=wkLogs.filter(l=>l.type==="str").length,km=wkLogs.filter(l=>l.type==="run").reduce((a,l)=>a+(+l.km||0),0);
-  const others=[...W.filter(w=>w.m===mode&&(!nx||w.id!==nx.id)),RUN];
+  const others=[...W.filter(w=>w.m===mode&&(!nx||w.id!==nx.id))];
   let h=`<div class="top"><div><div class="kicker">Ciclo ${c.n} · settimana ${Math.min(c.wk,c.weeks)} di ${c.weeks}</div><h1>Allenamento</h1></div>${syncHTML()}</div>`;
   if(st.draft&&st.draft.start){const w=WID[st.draft.wid];h+=`<div class="banner row between"><div><b>In corso:</b> ${esc(w.t)}<div class="tiny muted">${st.draft.start?"Iniziato alle "+new Date(st.draft.start).toLocaleTimeString("it-IT",{hour:"2-digit",minute:"2-digit"}):"Pronto, non ancora partito"}</div></div><button class="btn pri sm" data-a="resume">Riprendi</button></div>`}
   if(c.over)h+=`<div class="banner"><b>Ciclo ${c.n} finito: è ora di cambiare esercizi.</b><p class="small muted">Sono passate ${c.weeks} settimane: il corpo si è abituato. Cambia gli esercizi per dargli uno stimolo nuovo.</p><div class="row wrap"><button class="btn pri sm" data-a="newCycle">Cambia esercizi</button><button class="btn sm" data-a="exportOpen">📋 Resoconto per Claude</button></div><p class="tiny muted" style="margin-top:6px">Prima di cambiare, mandami il resoconto: ti preparo esercizi nuovi su misura.</p></div>`;
@@ -537,9 +537,9 @@ function vHome(){
   h+=`<div class="card ${pd?"":"hi"}"><div class="row between"><div class="kicker" style="color:var(--acc)">Ogni giorno</div>${pd?`<span class="chip acc">✓ Fatto oggi</span>`:""}</div><h2 style="font-size:28px;margin-top:4px">Pre-allenamento</h2><p class="small muted">Video di riscaldamento parte alta e gambe · ${PRE.s.length} esercizi · ~20 min${ld&&!pd?" · ultimo: "+ago(ld):""}</p><button class="btn ${pd?"":"pri"} block" data-a="start" data-v="pre" style="margin-top:10px">${pd?"Rifallo":"Inizia"}</button></div>`;}
   if(!nx)h+=`<div class="card hi"><div class="kicker" style="color:var(--acc)">Scheda in arrivo</div><h2 style="font-size:26px;margin-top:4px">Nessun esercizio, per ora</h2><p class="small muted">Gli esercizi della scheda del tuo personal trainer verranno inseriti qui. Intanto puoi registrare le corse e il peso.</p></div>`;
   else h+=`<div class="card hi"><div class="kicker" style="color:var(--acc)">Prossimo allenamento</div><h2 style="font-size:30px;margin-top:4px">${esc(nx.t)}</h2><p class="small muted">${esc(nx.d)}</p><div class="row wrap" style="margin:8px 0 12px"><span class="chip">${nx.s.length} esercizi</span><span class="chip">~${estMin(nx)} min</span>${lastDone(nx.id)?`<span class="chip">ultima: ${ago(lastDone(nx.id))}</span>`:""}</div><button class="btn pri block" data-a="start" data-v="${nx.id}">Inizia</button></div>`;
-  h+=`<div class="kicker" style="margin-top:18px">${nx?"Altre sessioni":"Sessioni"}</div>`;
+  if(others.length)h+=`<div class="kicker" style="margin-top:18px">Altre sessioni</div>`;
   h+=others.map(w=>{const ld=lastDone(w.id);const ic=w.type==="run"?"🏃":w.type==="mob"?"🧘":w.id.slice(1);return `<button class="list-item" data-a="start" data-v="${w.id}"><span class="badge">${ic}</span><span class="grow"><b>${esc(w.t)}</b><div class="tiny muted">${esc(w.type==="run"?w.d:w.type==="mob"?w.d:(w.s.length+" esercizi · ~"+estMin(w)+" min"))}${ld?" · "+ago(ld):""}</div></span><span class="chev">›</span></button>`}).join("");
-  h+=`<div class="card"><div class="row between"><b>Questa settimana</b><span class="small muted">${nStr} allenament${nStr===1?"o":"i"}${km?" · "+fmt(km)+" km":""}</span></div><div class="wk">${wkHTML}</div><p class="tiny muted" style="margin-top:10px">Obiettivo: 4 allenamenti + corsa quando puoi.</p></div>`;
+  h+=`<div class="card"><div class="row between"><b>Questa settimana</b><span class="small muted">${nStr} allenament${nStr===1?"o":"i"}${km?" · "+fmt(km)+" km":""}</span></div><div class="wk">${wkHTML}</div><p class="tiny muted" style="margin-top:10px">Obiettivo: 4 allenamenti a settimana + il pre-allenamento ogni giorno.</p></div>`;
   if(W.length&&WEEK[mode])h+=`<div class="card"><b>Settimana tipo</b><p class="small muted">${WEEK[mode]}</p></div>`;
   return h;
 }
@@ -603,7 +603,7 @@ function vProgress(){
   const mStart=todayISO().slice(0,8)+"01";
   const kmM=logs.filter(l=>l.type==="run"&&l.day>=mStart).reduce((a,l)=>a+(+l.km||0),0);
   let h=`<div class="top"><div><div class="kicker">I tuoi numeri</div><h1>Progressi</h1></div>${syncHTML()}</div>`;
-  h+=`<div class="row"><div class="stat"><div class="num">${inCycle.filter(l=>l.type==="str").length}</div><div class="tiny muted">allenamenti nel ciclo</div></div><div class="stat"><div class="num">${fmt(kmM)}</div><div class="tiny muted">km corsi questo mese</div></div><div class="stat"><div class="num">${last?fmt(+last.kg):"–"}</div><div class="tiny muted">kg attuali</div></div></div>`;
+  h+=`<div class="row"><div class="stat"><div class="num">${inCycle.filter(l=>l.type==="str").length}</div><div class="tiny muted">allenamenti nel ciclo</div></div><div class="stat"><div class="num">${inCycle.filter(l=>l.wid==="pre").length}</div><div class="tiny muted">pre-allenamenti nel ciclo</div></div><div class="stat"><div class="num">${last?fmt(+last.kg):"–"}</div><div class="tiny muted">kg attuali</div></div></div>`;
   h+=`<button class="btn pri block" data-a="exportOpen" style="margin:12px 0 2px">📋 Resoconto per Claude</button><p class="tiny muted" style="margin:0 0 6px">Copialo e incollalo in chat: così posso analizzare i tuoi progressi e aggiustare la scheda.</p>`;
   h+=`<div class="card"><div class="row between"><b>Peso e vita</b>${last&&first&&ws.length>1?`<span class="chip acc">${(+last.kg-+first.kg)<=0?"−":"+"}${fmt(Math.abs(+last.kg-+first.kg))} kg dall'inizio</span>`:""}</div>
   ${weightChart(ws.slice(-40))}
@@ -654,7 +654,7 @@ function vGuide(){
   <li>Negli esercizi in piedi tieni il collo in linea con la schiena e le spalle lontane dalle orecchie.</li>
   <li>Se senti formicolii alle braccia, dolore che si irradia o mal di testa da sforzo, fermati e fatti vedere da un medico o da un fisioterapista.</li></ul>
   <h3>Recuperi</h3><p>Rispetta il recupero indicato: il timer parte da solo quando spunti una serie. Esercizi grossi 1'30"–2', piccoli 45"–1'.</p>
-  <h3>Corsa e passi</h3><p>5 km a ritmo in cui riesci a parlare, 1–2 volte a settimana. Nei giorni senza allenamento punta a 8.000–10.000 passi: in trasferta, durante i montaggi, li fai quasi senza accorgertene.</p>
+  <h3>Passi</h3><p>Nei giorni senza allenamento punta a 8.000–10.000 passi: in trasferta, durante i montaggi, li fai quasi senza accorgertene.</p>
   <h3>Cambio esercizi (ogni 6–8 settimane)</h3><p>Quando il ciclo finisce, l'app te lo ricorda. Puoi far ruotare tutto automaticamente oppure scegliere tu le varianti nella sezione <b>Esercizi</b>. Se vuoi esercizi completamente nuovi, chiedimelo in chat e aggiorno l'app.</p>
   <h3>Sonno</h3><p>Con i concerti la sera è difficile, ma 7 ore di sonno valgono quanto un allenamento: senza sonno si perde muscolo invece di grasso.</p></div>`;
 }
