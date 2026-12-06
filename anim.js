@@ -230,6 +230,29 @@ S.wu_marcia={s:FL,d:.45,hold:.05,f:[{P:[56,42],t:180,A:[64,35],B:[49,40],L:[62,5
 S.wu_jacks={view:"front",s:FL,d:.55,hold:.08,f:[{P:[60,42],t:180,Aa:[8,6],Ba:[-8,-6],L:[64,74],M:[56,74]},{P:[62,42],Aa:[150,168],Ba:[-150,-168],L:[78,74]},{P:[60,42],Aa:[8,6],Ba:[-8,-6],L:[64,74],M:[56,74]},{P:[58,42],Aa:[150,168],Ba:[-150,-168],M:[42,74]}]};
 S.wu_braccia={s:FL,d:[.55,.55,.55,.55,.001],hold:0,f:[{P:[56,42],t:180,Aa:[0,0],L:[56,74]},{Aa:[90,90]},{Aa:[180,180]},{Aa:[270,270]},{Aa:[360,360]}]};
 S.wu_anche={view:"front",s:FL,d:.7,hold:0,f:[{P:[64,43],t:187,A:[73,40],B:[56,40],L:[66,74],M:[54,74]},{P:[60,44.5],t:180,A:[69,42],B:[51,42]},{P:[56,43],t:173,A:[64,40],B:[47,40]},{P:[60,41.5],t:180,A:[69,39],B:[51,39]}]};
+// ---- Pre-allenamento (video Rivalta / Miletto)
+const QP={P:[42,57],t:105,h:105,A:[66,74],L:[26,74],fA:-90};
+S.pa_collo=S.mob_incl; S.pa_no=S.mob_rot;
+S.pa_scapole={view:"front",s:FL,d:.55,hold:0,f:[{P:[60,42],t:180,Aa:[35,205],L:[64,74]},{Aa:[95,265]},{Aa:[150,320]},{Aa:[95,265]}]};
+S.pa_braccia=S.wu_braccia;
+S.pa_rotbraccia={view:"front",s:FL,d:.6,hold:.15,f:[{P:[60,42],t:180,Aa:[88,78],L:[64,74]},{Aa:[88,100]}],p:[{k:"h",j:"A"},{k:"h",j:"B"}]};
+S.pa_dietro={view:"front",s:FL,d:.9,hold:.3,f:[{P:[60,42],t:180,Aa:[172,-30],Ba:[-8,150],L:[64,74]},{Aa:[8,-150],Ba:[-172,30]}]};
+S.pa_quad={s:FL,d:1,hold:.3,f:[{...QP},{P:[47,56],t:99,h:99}]};
+S.pa_gomiti=S.pa_quad; S.pa_dita=S.pa_quad; S.pa_pugni=S.pa_quad; S.pa_polsifuori=S.pa_quad;
+S.pa_polsidietro={s:FL,d:1.3,hold:.6,f:[{...QP},{P:[34,63],t:112,h:112}]};
+S.pa_polsicirc={s:FL,d:.45,hold:0,f:[{P:[44,64],t:180,A:[64,47],L:[38,74],fA:-90},{A:[67,43]},{A:[64,39]},{A:[61,43]}],p:[{k:"h",j:"A"}]};
+S.pa_scappush={s:FL,d:.8,hold:.15,f:[{...QP,c:-3},{c:4}]};
+S.pa_cobra={s:FL,d:1.6,hold:[.6,.9],f:[{P:[34,66],t:97,h:97,A:[82,73],L:[18,74],fA:-90},{P:[50,71],t:135,h:160,A:[69,74],L:[18,73],fA:180}]};
+S.pa_respiro={view:"front",s:FL,d:2.2,hold:.8,f:[{P:[60,42],t:180,Aa:[8,6],L:[64,74]},{Aa:[80,86]}]};
+S.pb_polpacci={s:FL,d:.8,hold:.25,f:[{P:[56,39.2],t:180,A:[57,38.5],L:[56,71],fA:90},{P:[58.7,34.7],A:[59.7,34],L:[58.9,66.5],fA:25}]};
+S.pb_accosciata={s:FL,d:1.8,hold:1,f:[{P:[50,66],t:150,h:165,A:[65,60],L:[60,74]},{P:[50,65],t:152}]};
+S.pb_ginocchio={view:"front",s:FL,d:.9,hold:.3,f:[{P:[55,62],t:182,A:[64,62],B:[46,62],L:[68,74],M:[50,74]},{P:[63,62],t:178,A:[72,62],B:[54,62]}]};
+S.pb_ginocchia={s:FL,d:1.1,hold:.4,f:[{P:[48,62],t:185,A:[42,70],L:[40,74],fA:-90},{P:[57,56],t:196,A:[44,70]}]};
+S.pb_candelabro={s:FL,d:1,hold:.3,f:[{P:[62,71],t:-90,A:[26,73],La:[90,90],Ma:[90,90],fA:0},{La:[110,110],Ma:[110,110]}]};
+S.pb_medio={s:FL,d:.9,hold:.2,f:[{P:[62,69],t:-90,A:[42,73],La:[90,90],Ma:[90,90],fA:0},{La:[116,116]}]};
+S.pb_ponte={s:FL,d:1.2,f:[{P:[52,71],t:-90,A:[36,73],L:[64,74]},{P:[50,60],t:-63,A:[34,73]}]};
+S.pb_ponte1=S.glute_bridge_1g; S.pb_sedia=S.wall_sit; S.pa_gattomucca=S.mob_catcow; S.pb_squat=S.squat_corpo;
+S.pb_laterale={view:"front",s:FL,d:1.1,hold:.25,f:[{P:[60,44],t:180,A:[63,32],L:[78,74],M:[42,74]},{P:[70,56],A:[73,44]},{P:[60,44],A:[63,32]},{P:[50,56],A:[53,44]}]};
 /* --- motore --- */
 const live=new Set();
 function svg(id){const sp=S[id];if(!sp)return "";
