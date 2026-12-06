@@ -275,6 +275,10 @@ const EX = {
   pallof_el:{n:"Pallof press con elastico",u:"reps",c:["Elastico fissato di lato all'altezza del petto.","Spingi avanti e resisti 2 secondi alla rotazione."]},
   burpee_ns:{n:"Burpee senza salto",u:"reps",c:["Mani a terra, gambe indietro in plank, poi di nuovo avanti e in piedi.","Senza salto: meno impatto e niente rumore in albergo."]},
   mc_lenti:{n:"Mountain climber lenti",u:"reps",c:["In plank, porta un ginocchio alla volta verso il petto.","Lento e controllato, con il bacino basso e fermo."]},
+  // --- Scheda del personal trainer
+  squat_bil:{n:"Squat con bilanciere",u:"kg",c:["Bilanciere sulla parte alta dei trapezi, mai sulle vertebre del collo. Gomiti sotto il bilanciere.","Piedi a larghezza spalle, punte un po' in fuori. Inspira, contrai l'addome e scendi spingendo le ginocchia in fuori, fino a cosce parallele o poco sotto.","Risali spingendo con tutto il piede, con la schiena neutra e lo sguardo avanti (non in alto: risparmi il collo)."]},
+  trazioni:{n:"Trazioni alla sbarra",u:"reps",c:["Presa prona poco più larga delle spalle. Parti a braccia tese con le scapole attive, spalle lontane dalle orecchie.","Tira portando il petto verso la sbarra finché il mento la supera, senza slanci.","Scendi controllato fino a braccia tese. Fai 2 trazioni all'inizio di ogni blocco di 2 minuti e riposa per il resto del tempo: 10 serie in 20 minuti."]},
+  panca_bil:{n:"Panca piana con bilanciere",u:"kg",c:["Sdraiato con gli occhi sotto il bilanciere, scapole strette e spinte in basso, piedi ben piantati a terra.","Presa poco più larga delle spalle: scendi controllato fino alla parte bassa del petto, con i gomiti a circa 45° dal busto.","Spingi in alto senza staccare glutei e scapole dalla panca. Con carichi pesanti fatti assistere."]},
   // --- Pre-allenamento (riscaldamento parte alta e gambe)
   pa_collo:{n:"Mezzi cerchi con la testa",u:"reps",c:["In piedi, stabile, con le spalle basse e lontane dalle orecchie.","Disegna mezzi cerchi lenti con la testa da una spalla all'altra, 5 per lato.","Non compensare alzando le spalle. Se senti attriti o scricchiolii, rallenta e insisti con dolcezza."]},
   pa_no:{n:"Dire di no con la testa",u:"reps",c:["Testa dritta, gira lentamente a destra e a sinistra come per dire di no.","Immagina che l'orecchio dal lato verso cui giri salga verso l'alto: il collo si allunga invece di schiacciarsi.","5 per lato."]},
@@ -337,7 +341,11 @@ const WARM={
   palestra:{min:0,items:[],note:""}
 };
 const W=[
-  /* Le schede del personal trainer verranno inserite qui */
+  /* Schede del personal trainer */
+  {id:"s1",m:"palestra",t:"Sessione 1",d:"Squat con bilanciere, trazioni, panca piana",fin:"",s:[
+    S("s1a",["squat_bil"],3,"6",150),
+    {...S("s1b",["trazioni"],10,"2",0),emom:120,note:"ogni 2' per 20'"},
+    S("s1c",["panca_bil"],3,"6",150)]}
 ];
 const MOB={id:"mob",type:"mob",t:"Collo e schiena",d:"8–10 minuti. Da fare ogni giorno, anche nei giorni di riposo",s:[
   S("m1",["mob_chin"],1,"10 (3 sec)",0),S("m2",["mob_incl"],1,"30 s",0,1),S("m3",["mob_trap"],1,"30 s",0,1),
@@ -451,7 +459,7 @@ function cycleInfo(){const c=st.settings.cycle;const days=Math.floor((parseISO(t
 function mondayISO(){const d=parseISO(todayISO());const k=(d.getDay()+6)%7;d.setDate(d.getDate()-k);return todayISO(d)}
 function nextFor(mode){const ws=W.filter(w=>w.m===mode);for(const l of sortedLogs()){const i=ws.findIndex(w=>w.id===l.wid);if(i>=0)return ws[(i+1)%ws.length]}return ws[0]||null}
 function lastDone(wid){const l=sortedLogs().find(l=>l.wid===wid);return l?l.day:null}
-function estMin(w){if(w.type==="mob")return 10;return Math.round(8+w.s.reduce((a,s)=>a+s.sets*(s.lato?1.6:1)*((s.rest||40)/60+0.8),0)+(w.fin?10:0))}
+function estMin(w){if(w.type==="mob")return 10;return Math.round(5+w.s.reduce((a,s)=>a+(s.emom?s.sets*s.emom/60:s.sets*(s.lato?1.6:1)*((s.rest||40)/60+0.8)),0)+(w.fin?10:0))}
 function setsLabel(slot){const u=EX[slotEx(slot)].u;return `${slot.sets} × ${slot.r}${u==="sec"&&!/s$/.test(slot.r)?" s":""}${slot.lato?" per lato":""}`}
 function restLabel(r){return r>=60?(r%60?Math.floor(r/60)+"'"+(r%60)+"\"":r/60+"'"):r+"\""}
 
@@ -566,12 +574,12 @@ function vSession(){
 function exCard(w,e,i){
   const ex=EX[e.x],slot=w.s.find(s=>s.id===e.slot),prev=lastFor(e.x,null),top=slotTop(slot);
   const done=e.sets.length&&e.sets.every(s=>s.done);
-  let prevH="Prima volta: scegli un carico con cui arrivi a fine serie con 1–2 ripetizioni ancora in canna.";
+  let prevH=ex.u==="kg"?"Prima volta: scegli un carico con cui arrivi a fine serie con 1–2 ripetizioni ancora in canna.":"Prima volta: fai le ripetizioni indicate con una tecnica pulita.";
   if(prev){prevH=`Ultima volta (${dd(prev.day)}): `+prev.sets.map(s=>ex.u==="kg"?`${fmt(+s.kg||0)}×${s.r||"-"}`:`${s.r||"-"}${ex.u==="sec"?"s":""}`).join(" · ");
     if(top&&prev.sets.length>=slot.sets&&prev.sets.every(s=>+s.r>=top))prevH+=`<div class="up">↑ Hai fatto il massimo delle ripetizioni: ${ex.u==="kg"?"aumenta il peso (2,5–5 kg alle macchine, 1–2 kg ai manubri)":"rendilo più difficile (più lento o variante più dura)"}</div>`}
   const noKg=ex.u!=="kg";
   const rows=e.sets.map((s,j)=>`<div class="set ${noKg?"noKg":""} ${s.done?"isdone":""}"><div class="n">${j+1}</div>${noKg?"":`<div><label>kg</label><input inputmode="decimal" type="number" step="0.5" data-i="${i}" data-j="${j}" data-f="kg" value="${esc(s.kg)}" placeholder="${prev&&prev.sets[j]?esc(prev.sets[j].kg):"–"}"></div>`}<div><label>${ex.u==="sec"?"secondi":"ripetizioni"}</label><input inputmode="numeric" type="number" data-i="${i}" data-j="${j}" data-f="r" value="${esc(s.r)}" placeholder="${esc(String(slot.r).replace("max-2","max−2"))}"></div><button class="chk ${s.done?"on":""}" data-a="tick" data-i="${i}" data-j="${j}" aria-label="Serie fatta">✓</button></div>`).join("");
-  return `<div class="ex ${done?"done":""}"><div class="exh"><div class="row" style="align-items:flex-start;gap:12px">${media(e.x)?`<button class="thwrap" data-a="how" data-v="${e.x}" aria-label="Come si fa">${media(e.x,"th")}<span class="play">▶ Come</span></button>`:""}<div class="exn grow">${i+1}. ${esc(ex.n)}</div></div><div class="row wrap" style="margin-top:8px"><span class="chip acc">${setsLabel(slot)}</span>${slot.rest?`<span class="chip">recupero ${restLabel(slot.rest)}</span>`:""}${e.tmp?`<span class="chip">cambiato solo oggi</span>`:""}</div><div class="prev">${prevH}</div></div>
+  return `<div class="ex ${done?"done":""}"><div class="exh"><div class="row" style="align-items:flex-start;gap:12px">${media(e.x)?`<button class="thwrap" data-a="how" data-v="${e.x}" aria-label="Come si fa">${media(e.x,"th")}<span class="play">▶ Come</span></button>`:""}<div class="exn grow">${i+1}. ${esc(ex.n)}</div></div><div class="row wrap" style="margin-top:8px"><span class="chip acc">${setsLabel(slot)}</span>${slot.emom?`<span class="chip">${esc(slot.note||"")}</span>`:slot.rest?`<span class="chip">recupero ${restLabel(slot.rest)}</span>`:""}${e.tmp?`<span class="chip">cambiato solo oggi</span>`:""}</div><div class="prev">${prevH}</div></div>
   <div class="sets">${rows}</div>
   <div class="exf"><button class="btn sm" data-a="how" data-v="${e.x}">▶ Come si fa</button><button class="btn sm" data-a="swap" data-i="${i}">⇄ Cambia esercizio</button><button class="btn sm" data-a="addSet" data-i="${i}">+ serie</button>${e.sets.length>1?`<button class="btn sm ghost" data-a="rmSet" data-i="${i}">− serie</button>`:""}</div></div>`;
 }
@@ -700,7 +708,8 @@ const A={
     const w=WID[st.draft.wid],slot=w.s.find(x=>x.id===e.slot);
     if(s.done&&!s.r&&w.type!=="mob"){const t=slotTop(slot);const m=String(slot.r).match(/^(\d+)/);if(EX[e.x].u==="sec"||m)s.r=String(t||(m?m[1]:""))}
     const y=window.scrollY;render();window.scrollTo(0,y);
-    if(s.done&&w.type!=="mob"){let rest=slot.rest;if(w.circ){rest=e===st.draft.ex[st.draft.ex.length-1]?60:0}if(slot.lato&&rest)rest=Math.round(rest*0.6);if(rest)startTimer(rest,"Recupero · "+EX[e.x].n)}},
+    if(s.done&&w.type!=="mob"&&slot.emom){const left=e.sets.filter(x=>!x.done).length;if(left)startTimer(slot.emom-10,`Prossime ${slot.r} · ancora ${left} ${left===1?"serie":"serie"}`)}
+    else if(s.done&&w.type!=="mob"){let rest=slot.rest;if(w.circ){rest=e===st.draft.ex[st.draft.ex.length-1]?60:0}if(slot.lato&&rest)rest=Math.round(rest*0.6);if(rest)startTimer(rest,"Recupero · "+EX[e.x].n)}},
   addSet(b){const e=st.draft.ex[+b.dataset.i];const l=e.sets[e.sets.length-1];e.sets.push({kg:l?l.kg:"",r:"",done:false});saveLocal();const y=window.scrollY;render();window.scrollTo(0,y)},
   rmSet(b){const e=st.draft.ex[+b.dataset.i];e.sets.pop();saveLocal();const y=window.scrollY;render();window.scrollTo(0,y)},
   swap(b){const i=+b.dataset.i,e=st.draft.ex[i],w=WID[st.draft.wid],slot=w.s.find(s=>s.id===e.slot);

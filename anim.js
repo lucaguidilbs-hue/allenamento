@@ -253,6 +253,10 @@ S.pb_medio={s:FL,d:.9,hold:.2,f:[{P:[62,69],t:-90,A:[42,73],La:[90,90],Ma:[90,90
 S.pb_ponte={s:FL,d:1.2,f:[{P:[52,71],t:-90,A:[36,73],L:[64,74]},{P:[50,60],t:-63,A:[34,73]}]};
 S.pb_ponte1=S.glute_bridge_1g; S.pb_sedia=S.wall_sit; S.pa_gattomucca=S.mob_catcow; S.pb_squat=S.squat_corpo;
 S.pb_laterale={view:"front",s:FL,d:1.1,hold:.25,f:[{P:[60,44],t:180,A:[63,32],L:[78,74],M:[42,74]},{P:[70,56],A:[73,44]},{P:[60,44],A:[63,32]},{P:[50,56],A:[53,44]}]};
+// ---- Scheda personal trainer
+S.squat_bil={s:FL,d:1.4,f:[{P:[53,42],t:180,A:[48,21],L:[58,74],eA:-1},{P:[46,58],t:152,A:[54,41]}],p:[{k:"bar",j:"S",off:[-5,2],r:6}]};
+S.trazioni={view:"front",vb:"0 -6 120 80",s:LN(30,4,90,4,3,EQ),d:1.2,hold:.3,f:[{P:[60,48],t:180,A:[76,4],L:[63,80]},{P:[60,31],L:[63,63]}]};
+S.panca_bil={s:BENCH(28,56,52)+FL,d:1.4,f:[{P:[72,53],t:-90,A:[48,31],L:[86,74]},{A:[51,46]}],p:[{k:"bar",j:"A",r:5.5}]};
 /* --- motore --- */
 const live=new Set();
 function svg(id){const sp=S[id];if(!sp)return "";
