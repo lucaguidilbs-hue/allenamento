@@ -109,7 +109,7 @@ details.how li{margin:4px 0}
 input[type=number]::-webkit-inner-spin-button,input[type=number]::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}
 input[type=number]{-moz-appearance:textfield}
 .startbig{font-size:22px;padding:16px;letter-spacing:1px;font-family:"Barlow Condensed","Arial Narrow",Inter,sans-serif}
-.locked .sets,.locked .chk{opacity:.4;pointer-events:none}
+.locked .sets,.locked .chk,.locked [data-a=coolTimer]{opacity:.4;pointer-events:none}
 .vid{position:relative;aspect-ratio:16/9;background:#000}.vid iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
 .pre-list{border-top:1px solid var(--line)}
 .pre-list>summary{list-style:none;cursor:pointer;padding:12px 14px;font-weight:600;font-size:14px;color:var(--mut);display:flex;justify-content:space-between;align-items:center}
@@ -279,6 +279,7 @@ const EX = {
   squat_bil:{n:"Squat con bilanciere",u:"kg",c:["Bilanciere sulla parte alta dei trapezi, mai sulle vertebre del collo. Gomiti sotto il bilanciere.","Piedi a larghezza spalle, punte un po' in fuori. Inspira, contrai l'addome e scendi spingendo le ginocchia in fuori, fino a cosce parallele o poco sotto.","Risali spingendo con tutto il piede, con la schiena neutra e lo sguardo avanti (non in alto: risparmi il collo)."]},
   trazioni:{n:"Trazioni alla sbarra",u:"reps",c:["Presa prona poco più larga delle spalle. Parti a braccia tese con le scapole attive, spalle lontane dalle orecchie.","Tira portando il petto verso la sbarra finché il mento la supera, senza slanci.","Scendi controllato fino a braccia tese. Fai 2 trazioni all'inizio di ogni blocco di 2 minuti e riposa per il resto del tempo: 10 serie in 20 minuti."]},
   panca_bil:{n:"Panca piana con bilanciere",u:"kg",c:["Sdraiato con gli occhi sotto il bilanciere, scapole strette e spinte in basso, piedi ben piantati a terra.","Presa poco più larga delle spalle: scendi controllato fino alla parte bassa del petto, con i gomiti a circa 45° dal busto.","Spingi in alto senza staccare glutei e scapole dalla panca. Con carichi pesanti fatti assistere."]},
+  scarico_muro:{n:"Scarico della schiena con gambe al muro",u:"sec",c:["Sdraiati a pancia in su con il bacino vicino al muro e appoggia le gambe distese in verticale contro il muro.","Braccia rilassate a terra, schiena e testa appoggiate: lascia che la zona lombare si appoggi al pavimento.","Respira lento e profondo. 2 minuti, o di più se ti fa stare bene."]},
   // --- Pre-allenamento (riscaldamento parte alta e gambe)
   pa_collo:{n:"Mezzi cerchi con la testa",u:"reps",c:["In piedi, stabile, con le spalle basse e lontane dalle orecchie.","Disegna mezzi cerchi lenti con la testa da una spalla all'altra, 5 per lato.","Non compensare alzando le spalle. Se senti attriti o scricchiolii, rallenta e insisti con dolcezza."]},
   pa_no:{n:"Dire di no con la testa",u:"reps",c:["Testa dritta, gira lentamente a destra e a sinistra come per dire di no.","Immagina che l'orecchio dal lato verso cui giri salga verso l'alto: il collo si allunga invece di schiacciarsi.","5 per lato."]},
@@ -486,7 +487,7 @@ function buildReport(kind){
   logs.forEach(l=>{
     if(l.type==="run"){L.push(`${fd(l.day)} · Corsa · ${fmt(+l.km||0)} km${l.min?` in ${l.min}' (${pace(+l.km,+l.min)}/km)`:""}${l.note?` · nota: ${l.note}`:""}`);return}
     if(l.type==="mob"){L.push(`${fd(l.day)} · ${l.t||"Mobilità"} (${(l.ex||[]).length} esercizi)`);return}
-    L.push(`${fd(l.day)} · ${MODES[l.mode]||""} · ${l.t} · ${l.dur||"?"} min`);
+    L.push(`${fd(l.day)} · ${MODES[l.mode]||""} · ${l.t} · ${l.dur||"?"} min${l.cool?" · scarico schiena fatto":""}`);
     (l.ex||[]).forEach(e=>{const ex=EX[e.x];if(!ex)return;L.push(`  - ${ex.n}: ${(e.sets||[]).map(s=>ex.u==="kg"?`${s.kg||0}kg×${s.r||"-"}`:`${s.r||"✓"}${ex.u==="sec"?"s":""}`).join(", ")}`)});
     if(l.note)L.push(`  nota: ${l.note}`);
   });
@@ -566,6 +567,7 @@ function vSession(){
     if(wm.items.length)h+=`<details class="card how" style="padding:12px 14px" ${started?"":"open"}><summary style="color:var(--tx)"><b>Riscaldamento</b> <span class="muted small">· ~${wm.min} min ▾</span></summary><p class="tiny muted" style="margin:4px 0 2px">Tocca un'animazione per vederla in grande.</p>${wm.items.map(([x,r])=>`<div class="row" style="gap:12px;margin:10px 0"><button class="thwrap" data-a="how" data-v="${x}">${media(x,"sm")}</button><div class="grow"><b class="small" style="color:var(--tx)">${esc(EX[x].n)}</b><div class="tiny muted">${esc(r)}</div></div></div>`).join("")}<p class="small muted" style="margin-top:4px">${esc(wm.note)}</p></details>`;}
     h+=`<div class="${d.start?"":"locked"}">`+d.ex.map((e,i)=>exCard(w,e,i)).join("")+`</div>`;
     if(w.fin)h+=`<div class="card"><div class="kicker">Finale cardio</div><p>${esc(w.fin)}</p></div>`;
+    {const cx=EX.scarico_muro;h+=`<div class="card ${d.cool?"hi":""}"><div class="kicker" style="color:var(--acc)">Fine sessione · scarico</div><div class="row" style="gap:12px;margin-top:8px;align-items:flex-start"><button class="thwrap" data-a="how" data-v="scarico_muro">${media("scarico_muro","th")}<span class="play">▶ Come</span></button><div class="grow"><b>${esc(cx.n)}</b> <span class="chip">2 min</span><div class="small muted" style="margin-top:4px">${esc(cx.c[0])}</div></div></div><div class="row ${d.start?"":"locked"}" style="margin-top:12px;gap:8px"><button class="btn sm grow" data-a="coolTimer">⏱ Avvia 2 minuti</button><button class="chk ${d.cool?"on":""}" data-a="coolDone" aria-label="Scarico fatto">✓</button></div></div>`;}
   }
   h+=`<div class="card"><label class="small muted">Note (come ti sei sentito, dolori, macchine occupate…)</label><textarea rows="2" data-note="1" style="margin-top:6px">${esc(d.note||"")}</textarea></div>`;
   h+=`<button class="btn pri block" data-a="finish" style="margin-top:6px">Termina e salva</button><button class="btn ghost block danger" data-a="discard" style="margin-top:8px">Annulla allenamento</button>`;
@@ -721,7 +723,7 @@ const A={
   finish(){const d=st.draft,w=WID[d.wid];
     const ex=d.ex.map(e=>({slot:e.slot,x:e.x,sets:e.sets.filter(s=>s.done||s.r!==""||(w.type!=="mob"&&s.kg!==""&&s.r!=="")).map(s=>w.type==="mob"?{r:"✓"}:{kg:s.kg,r:s.r})})).filter(e=>e.sets.length);
     if(!ex.length){modal(`<h2>Nessuna serie segnata</h2><p class="muted">Spunta le serie fatte (✓) prima di salvare.</p><button class="btn block" data-a="close" style="margin-top:12px">Ok</button>`);return}
-    const lg={id:uid(),date:new Date().toISOString(),day:todayISO(),type:w.type||"str",wid:d.wid,t:w.t,mode:d.mode,dur:Math.max(1,Math.round((Date.now()-(d.start||Date.now()))/60000)),cycle:st.settings.cycle.n,ex,note:d.note||""};
+    const lg={id:uid(),date:new Date().toISOString(),day:todayISO(),type:w.type||"str",wid:d.wid,t:w.t,mode:d.mode,dur:Math.max(1,Math.round((Date.now()-(d.start||Date.now()))/60000)),cycle:st.settings.cycle.n,ex,note:d.note||"",cool:!!d.cool};
     saveLog(lg);st.draft=null;saveLocal();stopTimer();try{wakeLock&&wakeLock.release()}catch(e){}
     st.view="home";render();window.scrollTo(0,0);toast(w.type==="mob"?(w.id==="pre"?"Pre-allenamento fatto! 💪":"Fatto! Collo e schiena ringraziano"):"Allenamento salvato 💪 "+lg.dur+" min")},
   discard(){modal(`<h2>Annullare?</h2><p class="muted">Quello che hai segnato in questa sessione verrà perso.</p><button class="btn danger block" data-a="discardYes" style="margin-top:12px">Sì, annulla</button><button class="btn ghost block" data-a="close" style="margin-top:8px">No, continuo</button>`)},
@@ -737,6 +739,8 @@ const A={
   exportOpen(){modal(`<h2>Resoconto per Claude</h2><p class="small muted">Scegli il periodo. Il testo viene copiato: poi incollalo nella chat con Claude.</p><button class="opt" data-a="exportGo" data-v="28"><b>Ultime 4 settimane</b><div class="tiny muted">Ideale ogni 2–4 settimane</div></button><button class="opt" data-a="exportGo" data-v="cycle"><b>Ciclo attuale</b><div class="tiny muted">Ideale a fine ciclo, prima di cambiare esercizi</div></button><button class="opt" data-a="exportGo" data-v="all"><b>Tutto</b><div class="tiny muted">Tutta la storia dall'inizio</div></button><button class="btn ghost block" data-a="close">Chiudi</button>`)},
   async exportGo(b){const txt=buildReport(b.dataset.v);try{await navigator.clipboard.writeText(txt);closeModal();toast("Resoconto copiato: incollalo nella chat con Claude")}catch(e){modal(`<h2>Copia il resoconto</h2><p class="small muted">Tieni premuto sul testo, scegli "Seleziona tutto" e poi "Copia".</p><textarea rows="12" readonly>${esc(txt)}</textarea><button class="btn block" data-a="close" style="margin-top:10px">Chiudi</button>`)}},
   tickGroup(b){const d=st.draft;if(!d.start){toast("Premi ▶ START per iniziare l'allenamento");return}const rows=preRows(WID.pre,d,b.dataset.g),all=rows.every(([e])=>e.sets[0].done);rows.forEach(([e])=>{e.sets[0].done=!all});saveLocal();preRefresh();if(!all)toast("Gruppo segnato come fatto ✓")},
+  coolTimer(){if(!st.draft.start){toast("Premi ▶ START per iniziare l'allenamento");return}startTimer(120,"Scarico della schiena")},
+  coolDone(){const d=st.draft;if(!d.start){toast("Premi ▶ START per iniziare l'allenamento");return}d.cool=!d.cool;saveLocal();const y=window.scrollY;render();window.scrollTo(0,y)},
   ytgo(b){const g=b.dataset.g,f=document.getElementById("yt-"+g);if(!f)return;f.src=ytSrc(PRE_VID[g].id,+b.dataset.t,true);f.scrollIntoView({behavior:"smooth",block:"center"})},
   tStop(){stopTimer()},
   tAdd(){tmr.end+=15000;tmr.total+=15;tmr.last=null;if(!tmr.int||tmr.end>Date.now()){clearInterval(tmr.int);tmr.int=setInterval(tick,100);document.getElementById("timer").classList.add("show")}},
